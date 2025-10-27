@@ -60,33 +60,6 @@ window.addEventListener('scroll', () => {
     lastScroll = currentScroll;
 });
 
-// Form submission handling
-const contactForm = document.querySelector('.contact-form');
-if (contactForm) {
-    contactForm.addEventListener('submit', (e) => {
-        e.preventDefault();
-        
-        // Simple form validation
-        const inputs = contactForm.querySelectorAll('input[required], textarea[required]');
-        let isValid = true;
-        
-        inputs.forEach(input => {
-            if (!input.value.trim()) {
-                isValid = false;
-                input.style.borderColor = '#ef4444';
-            } else {
-                input.style.borderColor = '';
-            }
-        });
-        
-        if (isValid) {
-            alert('Thank you for your message! (This is a demo, no actual email will be sent)');
-            contactForm.reset();
-        } else {
-            alert('Please fill in all required fields.');
-        }
-    });
-}
 
 // Active navigation link highlighting
 const sections = document.querySelectorAll('section[id]');
@@ -112,4 +85,22 @@ function highlightActiveSection() {
 }
 
 window.addEventListener('scroll', highlightActiveSection);
+
+// Get Started button smooth scroll to About section
+const getStartedBtn = document.getElementById('getStartedBtn');
+if (getStartedBtn) {
+    getStartedBtn.addEventListener('click', () => {
+        const target = document.getElementById('about');
+        if (target) {
+            const headerOffset = 80;
+            const elementPosition = target.getBoundingClientRect().top;
+            const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+            window.scrollTo({
+                top: offsetPosition,
+                behavior: 'smooth'
+            });
+        }
+    });
+}
 
